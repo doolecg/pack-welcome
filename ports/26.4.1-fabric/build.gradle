@@ -1,0 +1,63 @@
+plugins {
+    id 'java'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// The code, the mod version and the Minecraft version are the root project's.
+def rootProperties = new Properties()
+file('../../gradle.properties').withInputStream { rootProperties.load(it) }
+def modVersion = rootProperties.mod_version
+def minecraftVersion = rootProperties.minecraft_version
+
+group = 'dev.packwelcome'
+version = "${modVersion}+${minecraftVersion}"
+
+base {
+    archivesName = 'packwelcome'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir '../../src/main/java'
+            exclude 'dev/packwelcome/PackWelcomeNeoForge.java'
+        }
+        resources {
+            srcDir '../../src/main/resources'
+            exclude 'META-INF/neoforge.mods.toml'
+        }
+    }
+}
+
+repositories {
+    maven {
+        url = 'https://maven.terraformersmc.com/releases'
+        content { includeGroup 'com.terraformersmc' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    // Optional at run time: it opens the editor from the mods list.
+    compileOnly("com.terraformersmc:modmenu:${modmenu_version}") { transitive = false }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    def values = [version: modVersion, minecraft_version: minecraftVersion]
+    inputs.properties values
+    filesMatching('fabric.mod.json') { expand values }
+}
+
+jar {
+    archiveClassifier = 'fabric'
+    from('../../LICENSE') { rename { 'LICENSE_packwelcome.txt' } }
+}

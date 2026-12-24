@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "packwelcome",
+  "version": "${version}",
+  "name": "Pack Welcome",
+  "description": "Shows a welcome screen from the modpack author on first launch and after each pack update.",
+  "authors": ["doolecg"],
+  "license": "MIT",
+  "icon": "packwelcome_icon.png",
+  "environment": "client",
+  "mixins": ["packwelcome.mixins.json"],
+  "entrypoints": {
+    "modmenu": ["dev.packwelcome.PackWelcomeModMenu"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
+  }
+}

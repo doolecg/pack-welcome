@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="packwelcome"
+version="${version}"
+displayName="Pack Welcome"
+authors="doolecg"
+iconFile="packwelcome_icon.png"
+description='''Shows a welcome screen from the modpack author on first launch and after each pack update.'''
+
+[[mixins]]
+config="packwelcome.mixins.json"
+
+[[dependencies.packwelcome]]
+    modId="minecraft"
+    type="required"
+    versionRange="[${minecraft_version}]"
+    ordering="NONE"
+    side="CLIENT"
